@@ -10,6 +10,7 @@
     "start": "node dist/server.js"
   },
   "license": "ISC",
-  "dependencies": {},
-  "devDependencies": {}
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
 }
