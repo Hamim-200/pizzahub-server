@@ -6,6 +6,10 @@ import rateLimit from "express-rate-limit";
 import { env } from "./config/env.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import healthRoutes from "./routes/health.routes.js";
+import meRoutes from "./routes/me.routes.js";
+import uploadRoutes from "./routes/upload.routes.js";
+import vendorMenuRoutes from "./routes/vendorMenu.routes.js";
+import adminMenuRoutes from "./routes/adminMenu.routes.js";
 
 const app = express();
 
@@ -50,6 +54,10 @@ app.get("/", (_req, res) => {
 });
 
 app.use("/api/health", healthRoutes);
+app.use("/api/me", meRoutes); // temporary, removed later
+app.use("/api/upload", uploadRoutes);
+app.use("/api/vendor/menu", vendorMenuRoutes);
+app.use("/api/admin/menu", adminMenuRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
