@@ -1,8 +1,10 @@
 import type { ObjectId } from "mongodb";
 import { getDB } from "../config/db.js";
 import { ACTIVE_STATUSES, FREE_PLAN_ACTIVE_LIMIT } from "../constants/menu.js";
+import { ACTIVE_ORDER_STATUSES } from "../constants/order.js";
 import type { AuthUser } from "../types/auth.js";
 import type { MenuItemDoc } from "../types/menu.js";
+import type { OrderDoc } from "../types/order.js";
 import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { parseObjectId } from "../utils/ids.js";
@@ -15,6 +17,7 @@ import {
 } from "../validators/menu.schemas.js";
 
 const items = () => getDB().collection<MenuItemDoc>("menuItems");
+const orders = () => getDB().collection<OrderDoc>("orders");
 
 // Free vendors may have at most 3 active (pending or approved) items.
 async function assertWithinPlanLimit(user: AuthUser, excludeId?: ObjectId) {
@@ -89,9 +92,7 @@ export const updateMyItem = asyncHandler(async (req, res) => {
   // Any edit goes back to the admin for review. An inactive item stays inactive.
   const nextStatus = item.status === "inactive" ? "inactive" : "pending";
   const extra =
-    item.status === "inactive"
-      ? { statusBeforeInactive: "pending" as const }
-      : {};
+    item.status === "inactive" ? { statusBeforeInactive: "pending" as const } : {};
 
   const updated = await items().findOneAndUpdate(
     { _id: item._id },
@@ -149,7 +150,17 @@ export const setAvailability = asyncHandler(async (req, res) => {
 
 export const deleteMyItem = asyncHandler(async (req, res) => {
   const item = await findOwnedItem(String(req.params.id), getUser(req));
-  // Phase 8 adds a check that blocks deleting items with pending or accepted orders.
+
+  const activeOrders = await orders().countDocuments({
+    itemId: String(item._id),
+    status: { $in: ACTIVE_ORDER_STATUSES },
+  });
+  if (activeOrders > 0) {
+    throw ApiError.conflict(
+      "This item has pending or accepted orders. Handle those first, or set the item to inactive instead."
+    );
+  }
+
   await items().deleteOne({ _id: item._id });
   res.json({ success: true, message: "Menu item deleted" });
 });
