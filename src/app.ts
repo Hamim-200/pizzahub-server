@@ -10,6 +10,7 @@ import meRoutes from "./routes/me.routes.js";
 import uploadRoutes from "./routes/upload.routes.js";
 import vendorMenuRoutes from "./routes/vendorMenu.routes.js";
 import adminMenuRoutes from "./routes/adminMenu.routes.js";
+import publicMenuRoutes from "./routes/publicMenu.routes.js";
 
 const app = express();
 
@@ -58,6 +59,7 @@ app.use("/api/me", meRoutes); // temporary, removed later
 app.use("/api/upload", uploadRoutes);
 app.use("/api/vendor/menu", vendorMenuRoutes);
 app.use("/api/admin/menu", adminMenuRoutes);
+app.use("/api/menu", publicMenuRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
