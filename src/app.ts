@@ -11,6 +11,9 @@ import uploadRoutes from "./routes/upload.routes.js";
 import vendorMenuRoutes from "./routes/vendorMenu.routes.js";
 import adminMenuRoutes from "./routes/adminMenu.routes.js";
 import publicMenuRoutes from "./routes/publicMenu.routes.js";
+import customerOrderRoutes from "./routes/customerOrder.routes.js";
+import vendorOrderRoutes from "./routes/vendorOrder.routes.js";
+import vendorStatsRoutes from "./routes/vendorStats.routes.js";
 
 const app = express();
 
@@ -60,6 +63,9 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api/vendor/menu", vendorMenuRoutes);
 app.use("/api/admin/menu", adminMenuRoutes);
 app.use("/api/menu", publicMenuRoutes);
+app.use("/api/customer/orders", customerOrderRoutes);
+app.use("/api/vendor/orders", vendorOrderRoutes);
+app.use("/api/vendor/stats", vendorStatsRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
