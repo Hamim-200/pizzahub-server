@@ -14,6 +14,7 @@ import publicMenuRoutes from "./routes/publicMenu.routes.js";
 import customerOrderRoutes from "./routes/customerOrder.routes.js";
 import vendorOrderRoutes from "./routes/vendorOrder.routes.js";
 import vendorStatsRoutes from "./routes/vendorStats.routes.js";
+import userRoutes from "./routes/user.routes.js";
 
 const app = express();
 
@@ -66,6 +67,7 @@ app.use("/api/menu", publicMenuRoutes);
 app.use("/api/customer/orders", customerOrderRoutes);
 app.use("/api/vendor/orders", vendorOrderRoutes);
 app.use("/api/vendor/stats", vendorStatsRoutes);
+app.use("/api/users", userRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
